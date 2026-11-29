@@ -1,0 +1,15 @@
+# An accepted risk scoped to one file.
+#
+# `rules` with `paths` sets aside a rule in the files named and nowhere else: the same rule in a
+# manifest added later is still reported. Without `paths`, as in the CVE beside this file, an entry
+# covers the rule in every file. The finding stays in the report, under Accepted in the HTML report,
+# with this reason and the day it lapses; after that it counts again.
+config:
+  exclude:
+    - rules: ["KSV-0110"]
+      paths: ["deploy/pod.yaml"]
+      reason: >-
+        The deploy step applies this manifest with the environment's namespace
+        (kubectl apply -n shop-<env>), so the pod never runs in default. The file
+        leaves the namespace out so one manifest serves every environment.
+      expires: "2027-03-01"

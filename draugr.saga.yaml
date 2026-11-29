@@ -48,10 +48,12 @@ config:
     # here under a band gate is refused rather than ignored.
     controls:
       licenses: P2
-    # Kinds of caveat that fail the run as an error does. Every dependency file in this repository
-    # is read today, so the run passes this; add a manifest with no lockfile, a requirements file of
-    # bare version ranges, and it fails with the file marked under CAVEATS as `✗ unread`. The other
-    # kinds are not-checked, not-measured and unread-checks.
+    # Kinds of caveat that fail the run as an error does, and this run fails on three. `licenses`
+    # reads no license from `app/requirements.txt`, whose format records none, from
+    # `web/package-lock.json`, whose jquery entry carries no `license` field, or from
+    # `checkout/go.mod` until `go mod download` fills the module cache. CAVEATS marks each
+    # `✗ unread-files`. A manifest with no lockfile, or a requirements file of bare version ranges,
+    # fails the same way. The other kinds are not-checked, not-measured and unread-checks.
     failOnCaveats: [unread-files]
     # The gate a pull request is judged on: what it introduces, against the branch it merges into.
     # The backlog above fails `failOn` on main and decides nothing on a pull request. Of the example
@@ -423,3 +425,20 @@ components:
       - url: .
         paths:
           - web
+
+  # The shop's nightly settlement reconciliation, a job cron runs behind the firewall. Its findings
+  # are as severe as the storefront's, lodash advisories rated critical and high and a signing
+  # secret Semgrep rates high, and they rank lower: a high is P3 here where the storefront's is P1,
+  # and a critical is P2. Nothing outside reaches the job, and a night it fails to run delays a
+  # report rather than a sale. Its `exposure` and `criticality` are the whole difference: set them
+  # to public and important and scan again, and the critical and the highs move up to P1, the
+  # mediums to P2, and the worker fails the gate it passes now.
+  - name: worker
+    exposure: internal
+    criticality: supporting
+    labels:
+      team: platform
+    repositories:
+      - url: .
+        paths:
+          - worker
