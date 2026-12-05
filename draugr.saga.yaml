@@ -20,9 +20,11 @@ config:
   # findings already found *downward*. Enabling it can turn a failing gate green, so it belongs
   # where whoever owns the gate reviews it.
   #
-  # checkout/ pins a library with four known vulnerabilities and calls a function two of them are
-  # about. The report ranks those two above the two nothing here touches, and says so on the
-  # findings themselves. Go only; the Python and JavaScript findings keep no verdict.
+  # checkout/ pins an old golang.org/x/text and calls a function some of its known vulnerabilities
+  # are about. The report ranks those above the ones nothing here touches, and says so on the
+  # findings themselves: `reachable:` with the call path, or `↓ unreachable`. New advisories against
+  # that version add to both sides over time, so SIGNALS gives the current count. Go only; the Python
+  # and JavaScript findings keep no verdict.
   reachability:
     analyzers: [govulncheck]
 
