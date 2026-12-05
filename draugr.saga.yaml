@@ -40,9 +40,10 @@ config:
   # here because a capability nobody has seen written is one people do not know they have.
   gate:
     failOn: P1
-    # One control judged on a stricter band than the rest. A denied license is a legal exposure
-    # rather than a technical one, so where it sits in the estate does not soften it, and this says
-    # so without moving the gate for everything else.
+    # One control judged on a stricter band than the rest. License policy is usually owned by other
+    # people than security policy, and this fails the run on a P2 license finding without moving the
+    # gate for everything else. A license finding still ranks by where it runs: a denied one is P1 on
+    # the public api, and P3 on an internal, supporting component, which this band does not fail.
     #
     # The same vocabulary as `failOn` above, because a run asks one question. Writing a severity
     # here under a band gate is refused rather than ignored.
