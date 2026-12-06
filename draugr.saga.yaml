@@ -106,7 +106,7 @@ config:
   dependencyHealth:
     enabled: true
 
-  controllers:
+  controls:
     sca:
       enabled: true # Trivy fs → app/requirements.txt (old, vulnerable deps) + checkout/go.mod
       # A second scanner on the same control, opt-in. Trivy reads the lockfile; retire.js
