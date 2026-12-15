@@ -101,8 +101,8 @@ config:
   # names and versions of the packages the run found, and nothing else. jquery 1.8.3 is a version
   # its publisher deprecated, so its findings rise one band and carry `↑ deprecated`, in
   # web/package-lock.json and in both copied jquery.min.js files, and SIGNALS lists `malicious` and
-  # `deprecated` with the findings each raised. Offline, the run says the lookup did not answer,
-  # ranks without it, and lists neither row.
+  # `deprecated` with the findings each raised. Offline, nothing is sent: both rows say they were
+  # not read because deps.dev was not asked, and the run ranks without them.
   dependencyHealth:
     enabled: true
 
