@@ -12,4 +12,4 @@ config:
         The deploy step applies this manifest with the environment's namespace
         (kubectl apply -n shop-<env>), so the pod never runs in default. The file
         leaves the namespace out so one manifest serves every environment.
-      expires: "2027-03-01"
+      expires: "2027-07-01"
