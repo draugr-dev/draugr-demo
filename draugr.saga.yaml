@@ -20,9 +20,11 @@ config:
   # findings already found *downward*. Enabling it can turn a failing gate green, so it belongs
   # where whoever owns the gate reviews it.
   #
-  # checkout/ pins a library with four known vulnerabilities and calls a function two of them are
-  # about. The report ranks those two above the two nothing here touches, and says so on the
-  # findings themselves. Go only; the Python and JavaScript findings keep no verdict.
+  # checkout/ pins an old golang.org/x/text and calls a function some of its known vulnerabilities
+  # are about. The report ranks those above the ones nothing here touches, and says so on the
+  # findings themselves: `reachable:` with the call path, or `↓ unreachable`. New advisories against
+  # that version add to both sides over time, so SIGNALS gives the current count. Go only; the Python
+  # and JavaScript findings keep no verdict.
   reachability:
     analyzers: [govulncheck]
 
@@ -40,9 +42,10 @@ config:
   # here because a capability nobody has seen written is one people do not know they have.
   gate:
     failOn: P1
-    # One control judged on a stricter band than the rest. A denied license is a legal exposure
-    # rather than a technical one, so where it sits in the estate does not soften it, and this says
-    # so without moving the gate for everything else.
+    # One control judged on a stricter band than the rest. License policy is usually owned by other
+    # people than security policy, and this fails the run on a P2 license finding without moving the
+    # gate for everything else. A license finding still ranks by where it runs: a denied one is P1 on
+    # the public api, and P3 on an internal, supporting component, which this band does not fail.
     #
     # The same vocabulary as `failOn` above, because a run asks one question. Writing a severity
     # here under a band gate is refused rather than ignored.
@@ -65,8 +68,8 @@ config:
   # The largest version step the fix list proposes for a dependency. jquery 1.8.3 in web/ needs
   # 3.5.0, a major upgrade, to clear every advisory; 1.12.2, within the same major, clears the
   # older ones. With this set, `--view actions` shows both: the minor upgrade, and a second row,
-  # labeled `major · beyond policy minor`, for the findings only the major one clears. The gate
-  # still counts every finding.
+  # labeled `major, past config.fixes.upgrade: minor`, for the findings only the major one clears.
+  # The gate still counts every finding.
   fixes:
     upgrade: minor # patch | minor | major (the default); a component can set its own
 
@@ -98,12 +101,12 @@ config:
   # names and versions of the packages the run found, and nothing else. jquery 1.8.3 is a version
   # its publisher deprecated, so its findings rise one band and carry `↑ deprecated`, in
   # web/package-lock.json and in both copied jquery.min.js files, and SIGNALS lists `malicious` and
-  # `deprecated` with the findings each raised. Offline, the run says the lookup did not answer,
-  # ranks without it, and lists neither row.
+  # `deprecated` with the findings each raised. Offline, nothing is sent: both rows say they were
+  # not read because deps.dev was not asked, and the run ranks without them.
   dependencyHealth:
     enabled: true
 
-  controllers:
+  controls:
     sca:
       enabled: true # Trivy fs → app/requirements.txt (old, vulnerable deps) + checkout/go.mod
       # A second scanner on the same control, opt-in. Trivy reads the lockfile; retire.js
